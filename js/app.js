@@ -1190,7 +1190,7 @@ async function screenRehearsal(id, tab = 'play') {
 
   // ---- tabs
   const tabBody = h('div', { class: 'tab-body' });
-  const tabs = [['play', '▶ Play'], ['notes', '📝 Notes'],
+  const tabs = [['play', '🎵 Tracks'], ['notes', '📝 Notes'],
     FEATURES.covered ? ['covered', '✓ Covered'] : null,
     FEATURES.fixNextTime ? ['todo', '🔧 Fix next time'] : null].filter(Boolean);
   if (!tabs.some(([k]) => k === tab)) tab = 'play';

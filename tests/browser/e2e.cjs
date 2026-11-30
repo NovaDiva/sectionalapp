@@ -103,7 +103,7 @@ const FX = process.argv[2], OUT = process.argv[3];
   console.log('notes:', (await page.locator('.list-item.note').allTextContents()).map((t) => t.replace(/✕$/, '')).join(' | '));
   await page.screenshot({ path: OUT + '/05-notes.png' });
   // score viewer
-  await page.click('.seg-btn:has-text("Play")');
+  await page.click('.seg-btn:has-text("Tracks")');
   await page.click('.song-bar >> text=📖');
   await page.waitForSelector('.pdf-page canvas', { timeout: 10000 });
   await page.waitForTimeout(500);
