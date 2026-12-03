@@ -280,3 +280,17 @@ test('Middle Upper / Middle Lower parts (v32)', async () => {
   assert.deepEqual(p.choirParts(), ['Soprano 1', 'Tops', 'Middles', 'Lowers']);
   delete globalThis.localStorage;
 });
+
+test('track buttons show the part when two tracks share a name (v33)', async () => {
+  const { trackLabel, trackPartNote } = await import('../js/parts.js');
+  const parts = ['Tops', 'Middles', 'Middle Upper', 'Middle Lower', 'Lowers'];
+  const a = { id: 1, name: 'Middles', part: 'Middle Upper' };
+  const b = { id: 2, name: 'Middles', part: 'Middle Lower' };
+  const c = { id: 3, name: 'Orange Colored Sky All Parts', part: null };
+  const list = [a, b, c];
+  assert.equal(trackLabel(a, list, parts), 'Middles · Middle Upper');
+  assert.equal(trackLabel(b, list, parts), 'Middles · Middle Lower');
+  assert.equal(trackLabel(c, list, parts), 'Orange Colored Sky All Parts');
+  assert.equal(trackPartNote(a, [a, c], parts), '');
+  assert.equal(trackPartNote({ id: 4, name: 'Middles', part: 'Middles' }, [a, { id: 4, name: 'Middles', part: 'Middles' }], parts), '');
+});

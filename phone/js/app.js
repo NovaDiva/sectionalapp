@@ -9,7 +9,7 @@ import * as db from './db.js';
 import * as player from './player.js';
 import { canonicalVoice } from '../../js/commands.js';
 import { noteName, isBlack, LOWEST, HIGHEST } from './pitch.js';
-import { choirParts, setChoirParts, myParts, setMyParts, guessPart, partOf, visibleTracks } from '../../js/parts.js';
+import { choirParts, setChoirParts, myParts, setMyParts, guessPart, partOf, visibleTracks, trackPartNote, trackLabel } from '../../js/parts.js';
 import { formatTime, lettersIn, findLetter, timeForBar } from './timestamps.js';
 
 // ---------------------------------------------------------------- helpers
@@ -339,9 +339,9 @@ async function screenPlay(id) {
               player.playFrom(t, player.state.time, null, song.title);
               player.state.lastStart = again;
             }
-            toast(`${t.name} chosen`);
+            toast(`${trackLabel(t, allTracks)} chosen`);
           },
-        }, t.name))
+        }, t.name, trackPartNote(t, allTracks) ? h('small', { class: 'track-part' }, trackPartNote(t, allTracks)) : null))
       : h('span', { class: 'muted' }, 'No tracks for your part. Tap "Show other parts" below.'));
   };
 

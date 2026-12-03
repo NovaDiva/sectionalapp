@@ -36,6 +36,9 @@ Live at https://novadiva.github.io/sectionalapp/ (GitHub Pages, served from bran
   v32 (Carol, 3 Dec 2026, a revised score splits the middles): + Middle Upper, Middle Lower (defaults, after Middles).
   A saved parts list gets them once (flag localStorage 'partsAdded1'); removing them later sticks. "Mid" in a file
   name reads as "Middle". Score-label tags for two-word parts are the initials: MU, ML.
+  v33 (Carol had two tracks both named "Middles"): when two tracks of a song share a name (checked over ALL the
+  song's tracks, not only the visible ones), the track button shows the part on a small second line and the score
+  strip list / toasts say "Middles · Middle Upper" (parts.js trackPartNote/trackLabel; iPad + phone).
   Each leader picks "my parts" (first-run card / Help), and only those tracks show, plus tracks for everyone
   (item.part = null: full mix, piano). Track part is guessed from the name and can be changed on the song page.
   Parts list is editable in Help and travels in backups; "my parts" stays per iPad (localStorage). See js/parts.js.
@@ -64,7 +67,7 @@ Live at https://novadiva.github.io/sectionalapp/ (GitHub Pages, served from bran
   and shows a "Tap to update" banner, so leaders never need to reopen the link (that makes a new, empty copy).
 - iPad audio must start from a tap: keep `player.prepare()` before commands and `player.unlock()` on the mic tap.
 
-## Status (v32, 3 Dec 2026) - WAITING for Carol's feedback after her next real rehearsal
+## Status (v33, 3 Dec 2026) - WAITING for Carol's feedback after her next real rehearsal
 Live: songs/scores/tracks; timestamps (tap-along MARK, paste table, read times printed on the score);
 rehearsal (part choice, track buttons, start-from letters/bar, Speak/Stop/Again/Back 5s, speed 50-100%,
 + Add song mid-rehearsal); Notes tab with "Speak a note" (keyboard dictation); score viewer + mark-up
@@ -87,7 +90,7 @@ bump VERSION in sw.js, update this file, commit + push to claude/choir-sectional
 publishes in ~1 min; check with the Actions "pages build and deployment" run). Tell Carol the new version
 number she should see at the bottom of Help.
 
-## Sectional Practice (phone/), started 17 Nov 2026 - practice-v2 (v2 = new parts only), WAITING for Carol to try it on her iPhone
+## Sectional Practice (phone/), started 17 Nov 2026 - practice-v3 (v2 new parts, v3 same-named tracks show their part), WAITING for Carol to try it on her iPhone
 Address https://novadiva.github.io/sectionalapp/phone/ (folder in this repo, own home-screen icon "Practice").
 Carol's answers (17 Nov): for leaders AND choir members; each person adds their own files (MP3s from Files;
 no "leader sends a file" feature); no score viewing; timestamps only by reading the times printed on a
@@ -124,7 +127,7 @@ Mic/audio history and LESSONS:
   change as an opt-in setting she can switch back herself.
 - Keyboard-voice fallback is only sticky if the iPad refuses/can't listen; a slow start (6 s) falls back once.
 
-Version history: v32 parts Middle Upper + Middle Lower (phone practice-v2); v31 rehearsal tab "▶ Play" renamed "🎵 Tracks"; v30 slim score player strip, tap score to hide it; v29 score labels with part times ("0:01 | S2 0:03"); v28 piano keyboard + starting notes; v27 Android steps in Help; v26 light top band above the black header (Carol: keep);
+Version history: v33 same-named tracks show their part (phone practice-v3); v32 parts Middle Upper + Middle Lower (phone practice-v2); v31 rehearsal tab "▶ Play" renamed "🎵 Tracks"; v30 slim score player strip, tap score to hide it; v29 score labels with part times ("0:01 | S2 0:03"); v28 piano keyboard + starting notes; v27 Android steps in Help; v26 light top band above the black header (Carol: keep);
 v25 header top padding; v24 black status strip (replaced by v26); v23 clearer Speak-a-note prompt;
 v22 Speak a note + Covered/Fix parked; v21 Hummingsong branding; v20 voice restored to v17; v17 silent warm-up;
 v13 keyboard-voice fallback; v12 speed; v11 add song mid-rehearsal; v10 score times; v9 rehearsal part choice;

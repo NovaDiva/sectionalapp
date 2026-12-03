@@ -3,7 +3,7 @@ import * as player from './player.js';
 import { parseCommand, canonicalVoice } from './commands.js';
 import { voiceSupported, listen, stopListening, isListening } from './voice.js';
 import { noteName, isBlack, LOWEST, HIGHEST } from './pitch.js';
-import { choirParts, setChoirParts, myParts, setMyParts, guessPart, partOf, visibleTracks } from './parts.js';
+import { choirParts, setChoirParts, myParts, setMyParts, guessPart, partOf, visibleTracks, trackPartNote, trackLabel } from './parts.js';
 import {
   formatTime, sortMarks, markTitle, lettersIn, parseTimestampTable, parseBarLetter, findLetter, timeForBar,
 } from './timestamps.js';
@@ -913,8 +913,8 @@ async function screenRehearsal(id, tab = 'play') {
       fill(el, song?.tracks.length
         ? song.tracks.map((t) => h('button', {
             class: `track-btn ${t.id === cur?.id ? 'on' : ''}`, 'aria-pressed': t.id === cur?.id ? 'true' : 'false',
-            onclick: () => { r.trackFor[song.id] = t.id; save(); refreshControls(); toast(`${t.name} chosen`); },
-          }, t.name))
+            onclick: () => { r.trackFor[song.id] = t.id; save(); refreshControls(); toast(`${trackLabel(t, song.allTracks || song.tracks)} chosen`); },
+          }, t.name, trackPartNote(t, song.allTracks || song.tracks) ? h('small', { class: 'track-part' }, trackPartNote(t, song.allTracks || song.tracks)) : null))
         : h('span', { class: 'muted' }, 'No tracks for this song yet.'));
     };
     refreshers.add(render); render();
@@ -927,13 +927,13 @@ async function screenRehearsal(id, tab = 'play') {
       const song = curSong();
       const t = song?.tracks.find((x) => x.id === sel.value);
       if (!t) return;
-      r.trackFor[song.id] = t.id; save(); refreshControls(); toast(`${t.name} chosen`);
+      r.trackFor[song.id] = t.id; save(); refreshControls(); toast(`${trackLabel(t, song.allTracks || song.tracks)} chosen`);
     } });
     const render = () => {
       const song = curSong();
       const cur = chosenTrack(song);
       fill(sel, song?.tracks.length
-        ? song.tracks.map((t) => h('option', { value: t.id }, t.name))
+        ? song.tracks.map((t) => h('option', { value: t.id }, trackLabel(t, song.allTracks || song.tracks)))
         : h('option', { value: '' }, 'No tracks'));
       sel.value = cur?.id || '';
     };

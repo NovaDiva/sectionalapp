@@ -55,3 +55,17 @@ export function visibleTracks(tracks, mine = myParts(), parts = choirParts()) {
   if (!mine || !mine.length) return tracks;
   return tracks.filter((t) => { const p = partOf(t, parts); return p == null || mine.includes(p); });
 }
+
+// Label for a track button: its name, plus its part when another track in the list has the same name
+// (e.g. two tracks called "Middles", one for Middle Upper and one for Middle Lower). v33.
+export function trackPartNote(track, tracks, parts) {
+  const key = (s) => String(s || '').trim().toLowerCase();
+  if (!tracks.some((o) => o !== track && o.id !== track.id && key(o.name) === key(track.name))) return '';
+  const p = partOf(track, parts);
+  if (p == null) return 'For everyone';
+  return key(p) === key(track.name) ? '' : p;
+}
+export function trackLabel(track, tracks, parts) {
+  const note = trackPartNote(track, tracks, parts);
+  return note ? `${track.name} · ${note}` : track.name;
+}

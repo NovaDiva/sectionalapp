@@ -230,6 +230,7 @@ body.viewing:has(.mini:not([hidden])) .pdf-body { padding-bottom: 90px; }
 }
 .track-btn.on { background: var(--brand); color: #fff; box-shadow: 0 2px 6px rgba(27,90,100,.35); }
 .track-btn.on::before { content: '✓ '; }
+.track-btn .track-part { display: block; font-size: .7em; font-weight: 600; opacity: .85; margin-top: 2px; }
 .start-btn {
   min-height: 60px; min-width: 64px; padding: 0 18px; border-radius: 14px; font: inherit; font-size: 20px; font-weight: 700;
   border: 1.5px solid var(--line); background: #edf4f5; color: var(--text); cursor: pointer;
