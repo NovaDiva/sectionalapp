@@ -257,3 +257,26 @@ test('score labels with a part track time ("0:01 | S2 0:03")', async () => {
   // A part not printed on the score gets the full-mix times
   assert.equal(marksFromTextItems([page], { tag: 'A1' }).usedTag, '');
 });
+
+test('Middle Upper / Middle Lower parts (v32)', async () => {
+  const { guessPart, DEFAULT_PARTS } = await import('../js/parts.js');
+  const { partTag } = await import('../js/scoretimes.js');
+  assert.ok(DEFAULT_PARTS.includes('Middle Upper') && DEFAULT_PARTS.includes('Middle Lower'));
+  assert.equal(guessPart('Orange Sky Middle Upper.mp3', DEFAULT_PARTS), 'Middle Upper');
+  assert.equal(guessPart('OCS_Mid_Lower.mp3', DEFAULT_PARTS), 'Middle Lower');
+  assert.equal(guessPart('Middles', DEFAULT_PARTS), 'Middles');
+  assert.equal(guessPart('Lowers', DEFAULT_PARTS), 'Lowers');
+  assert.equal(partTag('Middle Upper'), 'MU');
+  assert.equal(partTag('MU'), 'MU');
+  assert.equal(partTag('Middles'), 'M');
+  assert.equal(partTag('S2'), 'S2');
+  // a saved list gets the new parts once, after Middles; removing them later sticks
+  const mem = {};
+  globalThis.localStorage = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); } };
+  mem.choirParts = JSON.stringify(['Soprano 1', 'Tops', 'Middles', 'Lowers']);
+  const p = await import('../js/parts.js?migrate');
+  assert.deepEqual(p.choirParts(), ['Soprano 1', 'Tops', 'Middles', 'Middle Upper', 'Middle Lower', 'Lowers']);
+  p.setChoirParts(['Soprano 1', 'Tops', 'Middles', 'Lowers']);
+  assert.deepEqual(p.choirParts(), ['Soprano 1', 'Tops', 'Middles', 'Lowers']);
+  delete globalThis.localStorage;
+});

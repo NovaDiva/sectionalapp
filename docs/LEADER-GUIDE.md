@@ -17,7 +17,7 @@ The four buttons along the bottom are **🎤 Rehearsal · 🎼 Songs · 🗂 Pas
 The first time you open the app, it asks **"Which part(s) do you lead?"**. Tap your part (e.g. **Alto 1**), or more than one (e.g. **Alto 1** and **Lowers**), then **Save**.
 The app then shows only your tracks, plus tracks for everyone (full mix, piano). Change this any time in **❔ Help → My parts**.
 
-Our parts: Soprano 1, Soprano 2, Alto 1, Alto 2 (4-part songs) and Tops, Middles, Lowers (3-part songs). The list can be changed in **❔ Help → Choir parts list**.
+Our parts: Soprano 1, Soprano 2, Alto 1, Alto 2 (4-part songs) Tops, Middles, Lowers (3-part songs), and Middle Upper, Middle Lower (when the middles split). The list can be changed in **❔ Help → Choir parts list**.
 
 ## 3. Add a song
 

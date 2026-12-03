@@ -10,9 +10,13 @@ const TIMES = `${TIME}(?:\\s*\\/\\s*${TIME})*`;
 const SEGMENT = new RegExp(`^(?:([A-Za-z]{1,8}\\s?\\d?)\\s+)?(${TIMES})$`);
 const PIECE = /^(?:[|¦]|\/|~?\d{1,2}:\d{2}|[A-Z][A-Za-z]{0,7}\s?\d?)$/; // bits of a label split into items
 
-// "S2" / "Sop 2" / "Soprano 2" -> "S2"; "Tops" -> "T"; "" -> "" (the full-mix time)
+// "S2" / "Sop 2" / "Soprano 2" -> "S2"; "Tops" -> "T"; "Middle Upper" / "MU" -> "MU"; "" -> "" (the full-mix time)
 export function partTag(name) {
-  const m = String(name || '').trim().match(/^([A-Za-z])[A-Za-z]*\s*(\d?)$/);
+  const s = String(name || '').trim();
+  if (/^[A-Z]{2,3}$/.test(s)) return s;
+  const w = s.match(/^([A-Za-z])[A-Za-z]*\s+([A-Za-z])[A-Za-z]*$/);
+  if (w) return (w[1] + w[2]).toUpperCase();
+  const m = s.match(/^([A-Za-z])[A-Za-z]*\s*(\d?)$/);
   return m ? (m[1] + m[2]).toUpperCase() : '';
 }
 
