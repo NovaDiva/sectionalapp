@@ -43,6 +43,18 @@ export function lettersIn(marks) {
   return seen;
 }
 
+// The bar numbers a track's marks know, sorted, each once.
+export function barsKnown(marks) {
+  return [...new Set((marks || []).filter((m) => m.bar != null && m.bar !== '' && isFinite(Number(m.bar))).map((m) => Number(m.bar)))].sort((a, b) => a - b);
+}
+
+// Plain words for when a bar can't be found on a track.
+export function noBarReply(trackName, marks, bar) {
+  const known = barsKnown(marks);
+  if (!known.length) return `${trackName} has no bar numbers yet, so it can't find bar ${bar}. Tap a letter, or add bar numbers in Songs → ⏱ Timestamps.`;
+  return `${trackName} only knows where bar ${known[0]} is, so it can't find bar ${bar}. Tap a letter, or add bar numbers to a few marks in Songs → ⏱ Timestamps.`;
+}
+
 // Work out where a bar starts. Uses an exact mark if there is one, otherwise
 // estimates from the nearest marks on either side (steady tempo assumption).
 // Returns { t, approx } or null if the track has no bar numbers at all.
@@ -54,6 +66,9 @@ export function timeForBar(marks, bar) {
 
   const exact = pts.find((p) => p.bar === bar);
   if (exact) return { t: exact.t, approx: false };
+  // With only one bar number known there is nothing to estimate from: say so (null) rather than
+  // silently playing from that one mark, which is usually bar 1 = the top (v34, Carol 7 Dec 2026).
+  if (barsKnown(marks).length < 2) return null;
 
   // Between two marks (first matching segment in time order, which handles repeats).
   for (let i = 0; i < pts.length - 1; i++) {
@@ -63,7 +78,6 @@ export function timeForBar(marks, bar) {
     }
   }
 
-  if (pts.length === 1) return { t: pts[0].t, approx: true };
 
   // Outside the marked range: extend using the nearest pair with a usable rate.
   const rate = (a, b) => (b.t - a.t) / (b.bar - a.bar);

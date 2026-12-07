@@ -1,5 +1,5 @@
 // Keeps the app working offline. Bump VERSION whenever app files change.
-const VERSION = 'sectional-v33';
+const VERSION = 'sectional-v34';
 const FILES = [
   './',
   './index.html',

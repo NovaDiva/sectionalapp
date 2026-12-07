@@ -5,7 +5,7 @@ import { voiceSupported, listen, stopListening, isListening } from './voice.js';
 import { noteName, isBlack, LOWEST, HIGHEST } from './pitch.js';
 import { choirParts, setChoirParts, myParts, setMyParts, guessPart, partOf, visibleTracks, trackPartNote, trackLabel } from './parts.js';
 import {
-  formatTime, sortMarks, markTitle, lettersIn, parseTimestampTable, parseBarLetter, findLetter, timeForBar,
+  formatTime, sortMarks, markTitle, lettersIn, parseTimestampTable, parseBarLetter, findLetter, timeForBar, noBarReply,
 } from './timestamps.js';
 
 // ---------------------------------------------------------------- parked features
@@ -953,7 +953,7 @@ async function screenRehearsal(id, tab = 'play') {
         const bar = parseInt(barIn.value, 10);
         if (!bar) { barIn.focus(); return; }
         const res = timeForBar(marks, bar);
-        if (!res) { toast('No bar numbers marked on this track yet'); return; }
+        if (!res) { const msg = noBarReply(track.name, marks, bar); addLog('app', msg); toast(msg); return; }
         barIn.value = ''; barIn.blur();
         playChosen(res.t, null, `from bar ${bar}${res.approx ? ' (about)' : ''}`);
       };

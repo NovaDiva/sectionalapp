@@ -294,3 +294,14 @@ test('track buttons show the part when two tracks share a name (v33)', async () 
   assert.equal(trackPartNote(a, [a, c], parts), '');
   assert.equal(trackPartNote({ id: 4, name: 'Middles', part: 'Middles' }, [a, { id: 4, name: 'Middles', part: 'Middles' }], parts), '');
 });
+
+test('a bar with only one known bar number is not guessed (v34)', async () => {
+  const { noBarReply } = await import('../js/timestamps.js');
+  const onlyBar1 = [{ t: 0, bar: 1, letter: null }, { t: 20, bar: null, letter: 'A' }, { t: 40, bar: null, letter: 'B' }];
+  assert.equal(timeForBar(onlyBar1, 32), null);
+  assert.deepEqual(timeForBar(onlyBar1, 1), { t: 0, approx: false });
+  assert.match(noBarReply('Middles', onlyBar1, 32), /only knows where bar 1 is, so it can't find bar 32/);
+  assert.match(noBarReply('Middles', [], 32), /has no bar numbers yet/);
+  const twice = [{ t: 0, bar: 9 }, { t: 30, bar: 9 }];
+  assert.equal(timeForBar(twice, 12), null);
+});

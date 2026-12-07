@@ -6,7 +6,7 @@
 //   "viva alto from the top", "stop", "again", "back 10", "note: altos flat at C", "fix: tuning bar 40"
 //   "starting note", "give me the note", "lowers starting note" -> play the saved starting note(s)
 
-import { timeForBar, findLetter, lettersIn, sortMarks, formatTime } from './timestamps.js';
+import { timeForBar, noBarReply, findLetter, lettersIn, sortMarks, formatTime } from './timestamps.js';
 
 const VOICES = {
   soprano: ['soprano', 'sopranos', 'sop', 'sops', 'sopr'],
@@ -282,7 +282,7 @@ function parsePlay(text, ctx) {
     start = mk.t; desc = `from letter ${startLetter}${mk.bar != null ? ` (bar ${mk.bar})` : ''}`;
   } else if (startBar != null) {
     const r = timeForBar(marks, startBar);
-    if (!r) return { type: 'error', reply: `The ${track.name} track has no bar numbers marked yet, so I can't find bar ${startBar}. Add timestamps on the Songs page, or say a letter.` };
+    if (!r) return { type: 'error', reply: noBarReply(track.name, marks, startBar) };
     start = r.t; approx = r.approx; desc = `from bar ${startBar}`;
   } else if (!fromTop) {
     // Try matching leftover words against mark labels: "play the chorus", "where it says river"

@@ -20,6 +20,12 @@ Live at https://novadiva.github.io/sectionalapp/ (GitHub Pages, served from bran
   via PDF.js text). Printed times belong to one recording (usually the full mix). v29: labels can also carry a
   part track's own time, "0:01 | S2 0:03" (full mix | Soprano 2; tag = first letter + number of the part, T/M/L
   for Tops/Middles/Lowers): a track whose part has a tag gets its own times, others get the first (full-mix) time.
+  v34 (Carol 7 Dec: "playing at a bar starts from the top each time"): score reading always sets bar 1 on the first
+  label; if it finds no printed bar numbers, a track knows only bar 1 and timeForBar used to return that mark for
+  ANY bar (= the top). Now timeForBar returns null when fewer than 2 bar numbers are known (exact match still works)
+  and the app says so (timestamps.js noBarReply). Not yet confirmed that this is Carol's case: asked her what the
+  chat line says / whether the Timestamps screen has bar numbers. If her real PDFs' bar numbers aren't read,
+  scoretimes.js bar detection (line ~81: digits right of the label, dx<130, dy<9) needs her PDF to tune.
 - Rehearsal "🎵 Tracks" tab (v31; was "▶ Play", Carol tapped it thinking it played; internal key still 'play'): big track buttons (track names, choice stays per song), Start-from buttons
   (top / letters / bar box), big Speak/Stop/Again/Back 5s, a type box, then the chat log.
   The 🎤 voice button can be switched off in Help (Bluetooth speakers drop when the mic is used).
@@ -67,7 +73,7 @@ Live at https://novadiva.github.io/sectionalapp/ (GitHub Pages, served from bran
   and shows a "Tap to update" banner, so leaders never need to reopen the link (that makes a new, empty copy).
 - iPad audio must start from a tap: keep `player.prepare()` before commands and `player.unlock()` on the mic tap.
 
-## Status (v33, 3 Dec 2026) - WAITING for Carol's feedback after her next real rehearsal
+## Status (v34, 7 Dec 2026) - WAITING for Carol's feedback after her next real rehearsal
 Live: songs/scores/tracks; timestamps (tap-along MARK, paste table, read times printed on the score);
 rehearsal (part choice, track buttons, start-from letters/bar, Speak/Stop/Again/Back 5s, speed 50-100%,
 + Add song mid-rehearsal); Notes tab with "Speak a note" (keyboard dictation); score viewer + mark-up
@@ -90,7 +96,7 @@ bump VERSION in sw.js, update this file, commit + push to claude/choir-sectional
 publishes in ~1 min; check with the Actions "pages build and deployment" run). Tell Carol the new version
 number she should see at the bottom of Help.
 
-## Sectional Practice (phone/), started 17 Nov 2026 - practice-v3 (v2 new parts, v3 same-named tracks show their part), WAITING for Carol to try it on her iPhone
+## Sectional Practice (phone/), started 17 Nov 2026 - practice-v4 (v2 new parts, v3 same-named tracks show their part, v4 bar message), WAITING for Carol to try it on her iPhone
 Address https://novadiva.github.io/sectionalapp/phone/ (folder in this repo, own home-screen icon "Practice").
 Carol's answers (17 Nov): for leaders AND choir members; each person adds their own files (MP3s from Files;
 no "leader sends a file" feature); no score viewing; timestamps only by reading the times printed on a
@@ -127,7 +133,7 @@ Mic/audio history and LESSONS:
   change as an opt-in setting she can switch back herself.
 - Keyboard-voice fallback is only sticky if the iPad refuses/can't listen; a slow start (6 s) falls back once.
 
-Version history: v33 same-named tracks show their part (phone practice-v3); v32 parts Middle Upper + Middle Lower (phone practice-v2); v31 rehearsal tab "▶ Play" renamed "🎵 Tracks"; v30 slim score player strip, tap score to hide it; v29 score labels with part times ("0:01 | S2 0:03"); v28 piano keyboard + starting notes; v27 Android steps in Help; v26 light top band above the black header (Carol: keep);
+Version history: v34 bar can't be found -> clear message instead of playing from the top (phone practice-v4); v33 same-named tracks show their part (phone practice-v3); v32 parts Middle Upper + Middle Lower (phone practice-v2); v31 rehearsal tab "▶ Play" renamed "🎵 Tracks"; v30 slim score player strip, tap score to hide it; v29 score labels with part times ("0:01 | S2 0:03"); v28 piano keyboard + starting notes; v27 Android steps in Help; v26 light top band above the black header (Carol: keep);
 v25 header top padding; v24 black status strip (replaced by v26); v23 clearer Speak-a-note prompt;
 v22 Speak a note + Covered/Fix parked; v21 Hummingsong branding; v20 voice restored to v17; v17 silent warm-up;
 v13 keyboard-voice fallback; v12 speed; v11 add song mid-rehearsal; v10 score times; v9 rehearsal part choice;

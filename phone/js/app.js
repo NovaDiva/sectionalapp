@@ -10,7 +10,7 @@ import * as player from './player.js';
 import { canonicalVoice } from '../../js/commands.js';
 import { noteName, isBlack, LOWEST, HIGHEST } from './pitch.js';
 import { choirParts, setChoirParts, myParts, setMyParts, guessPart, partOf, visibleTracks, trackPartNote, trackLabel } from '../../js/parts.js';
-import { formatTime, lettersIn, findLetter, timeForBar } from './timestamps.js';
+import { formatTime, lettersIn, findLetter, timeForBar, noBarReply } from './timestamps.js';
 
 // ---------------------------------------------------------------- helpers
 
@@ -357,7 +357,7 @@ async function screenPlay(id) {
       const bar = parseInt(barIn.value, 10);
       if (!bar) { barIn.focus(); return; }
       const res = timeForBar(marks, bar);
-      if (!res) { toast('No bar numbers for this track'); return; }
+      if (!res) { toast(`${noBarReply(track.name, marks, bar).split(' Tap a letter')[0]} Tap a letter instead.`); return; }
       barIn.value = ''; barIn.blur();
       play(res.t, `from bar ${bar}${res.approx ? ' (about)' : ''}`);
     };
