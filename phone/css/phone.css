@@ -2,8 +2,9 @@
    buttons, adjusted for a phone held upright or sideways. */
 
 body.phone {
-  /* iPhone: the status bar sits above the page (status-bar style "black"), so no extra band is needed. */
-  --top-band: env(safe-area-inset-top, 0px);
+  /* Like the iPad (v26, Carol: keep): a light page-colour strip behind the iPhone's status bar and the
+     fade below it, then the black header. v8: before this the fade half hid Back and the title. */
+  --top-band: calc(env(safe-area-inset-top, 0px) + 50px);
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
   font-size: 17px;
@@ -102,6 +103,8 @@ body.busy main { opacity: .6; pointer-events: none; }
 }
 /* sideways on a phone: little height, so a slimmer header and tab bar */
 @media (orientation: landscape) and (max-height: 500px) {
+  /* sideways the iPhone hides the status bar, so no light strip (saves height) */
+  body.phone { --top-band: env(safe-area-inset-top, 0px); }
   .phone .topbar { padding-top: calc(var(--top-band) + 4px); padding-bottom: 4px; }
   .phone .brand-logo { height: 28px; }
   .phone .tabbar a { min-height: 44px; flex-direction: row; gap: 6px; font-size: 15px; }

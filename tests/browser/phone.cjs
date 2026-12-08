@@ -56,6 +56,7 @@ const BASE = 'http://localhost:8765';
   console.log('start buttons:', await page.locator('.col-a .start-btn').allTextContents());
   console.log('note buttons:', await page.locator('.note-row .start-btn').allTextContents());
   console.log('mini player hidden on song screen:', await page.isHidden('#mini'));
+  console.log('light top strip upright (iPad style):', await page.evaluate(() => { const t = document.querySelector('#back').getBoundingClientRect().top; return { band: getComputedStyle(document.body).getPropertyValue('--top-band').trim(), backTop: t }; }));
   console.log('Set up button at top, below header:', await page.evaluate(() => { const b = document.querySelector('.setup-top').getBoundingClientRect(); const hd = document.querySelector('.topbar').getBoundingClientRect(); return { visible: b.height > 0, belowHeader: b.top >= hd.bottom, aboveTracks: b.bottom <= document.querySelector('.phone-tracks').getBoundingClientRect().top }; }));
   await page.screenshot({ path: `${OUT}/phone-4-play.png` });
 
@@ -95,6 +96,7 @@ const BASE = 'http://localhost:8765';
   await page.waitForTimeout(300);
   const cols = await page.evaluate(() => { const a = document.querySelector('.col-a').getBoundingClientRect(); const c = document.querySelector('.col-b').getBoundingClientRect(); return { sideBySide: c.left > a.right - 1, aTop: a.top, bTop: c.top }; });
   console.log('sideways columns:', cols);
+  console.log('light top strip sideways (expect 0px):', await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--top-band').trim()), '| logo/back top:', await page.evaluate(() => document.querySelector('#back').getBoundingClientRect().top));
   await page.screenshot({ path: `${OUT}/phone-6-sideways.png` });
   await page.setViewportSize({ width: 390, height: 844 });
 
