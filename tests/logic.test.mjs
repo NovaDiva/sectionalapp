@@ -305,3 +305,11 @@ test('a bar with only one known bar number is not guessed (v34)', async () => {
   const twice = [{ t: 0, bar: 9 }, { t: 30, bar: 9 }];
   assert.equal(timeForBar(twice, 12), null);
 });
+
+test('bar numbers stored one digit per item are joined (v35)', async () => {
+  const { marksFromTextItems, joinDigits } = await import('../js/scoretimes.js');
+  assert.deepEqual(joinDigits([{ str: '1', x: 60, y: 76, h: 8 }, { str: '2', x: 64, y: 76, h: 8 }, { str: '3', x: 115, y: 81, h: 7 }]).map((i) => i.str), ['12', '3']);
+  const sys = (time, y, d1, d2) => [{ str: time, x: 8, y: y + 3, h: 8 }, { str: d1, x: 60, y, h: 8 }, { str: d2, x: 64, y, h: 8 }];
+  const page = [...sys('0:21', 76, '1', '2'), ...sys('0:27', 251, '1', '5'), ...sys('0:38', 573, '2', '1')];
+  assert.deepEqual(marksFromTextItems([page]).map((m) => m.bar), [12, 15, 21]);
+});

@@ -43,12 +43,32 @@ export function parseLabel(str) {
  * @returns {Array<{t, bar, letter, label}>} sorted by time. Extra properties: .tags (part times
  *   printed on the score, e.g. ['S2']) and .usedTag (the part whose times were used, '' = full mix).
  */
+// Some PDFs store every character as its own text item, so the bar number "12" arrives as "1" and "2".
+// Join digits that sit side by side on the same line (v35, Carol's Orange Coloured Sky score).
+export function joinDigits(items) {
+  const used = new Set();
+  const out = [];
+  items.forEach((it, i) => {
+    if (used.has(i)) return;
+    if (!/^\d+$/.test(it.str)) { out.push(it); return; }
+    let str = it.str, lastX = it.x;
+    for (let more = true; more;) {
+      more = false;
+      const j = items.findIndex((o, k) => !used.has(k) && k !== i && /^\d$/.test(o.str) && Math.abs(o.y - it.y) <= 1
+        && Math.abs(o.h - it.h) <= 1 && o.x > lastX && o.x - lastX <= it.h * 0.8);
+      if (j >= 0) { used.add(j); str += items[j].str; lastX = items[j].x; more = true; }
+    }
+    out.push(str === it.str ? it : { ...it, str });
+  });
+  return out;
+}
+
 export function marksFromTextItems(pages, { tag = '' } = {}) {
   const marks = [];
   const parsed = [];
   const tags = new Set();
   pages.forEach((items, pi) => {
-    const clean = items.map((it) => ({ ...it, str: String(it.str || '').trim() })).filter((it) => it.str);
+    const clean = joinDigits(items.map((it) => ({ ...it, str: String(it.str || '').trim() })).filter((it) => it.str));
     // Labels may arrive as one item ("0:09 / 0:12", "0:01 | S2 0:03") or in pieces on the same line; join neighbours.
     const used = new Set();
     clean.forEach((it, i) => {

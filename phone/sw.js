@@ -1,7 +1,7 @@
 // Sectional Practice (phone): keeps the app working offline. Bump VERSION whenever any file
 // listed here changes, including the shared iPad files in ../ (they are used by both apps).
 // Its own scope (/phone/) and cache names, so updating the iPad app never forces an update here.
-const VERSION = 'practice-v4';
+const VERSION = 'practice-v5';
 const FILES = [
   './',
   './index.html',
