@@ -420,6 +420,12 @@ async function screenPlay(id) {
   renderTracks(); renderStarts(); renderNow();
 
   setScreen(song.title, [
+    // At the top, under the header (v7): at the bottom it wasn't found, and in the header the
+    // iPhone's faded status-bar area half hid it.
+    h('a', { class: 'btn wide setup-top', href: `#/setup/${id}`, 'aria-label': 'Set up this song: tracks, score, starting notes' },
+      h('span', { class: 'setup-icon' }, '⚙'),
+      h('span', { class: 'setup-words' }, h('b', {}, 'Set up this song'), h('span', { class: 'small' }, 'Add or change tracks, score, starting notes')),
+      h('span', { class: 'chev' }, '›')),
     h('div', { class: 'play-cols' },
       h('div', { class: 'play-panel col-a' },
         h('div', { class: 'panel-label' }, 'Track'),
@@ -438,8 +444,8 @@ async function screenPlay(id) {
           noteParts.map((p) => h('button', { class: 'start-btn note-btn', 'aria-label': `Play ${p} starting note`,
             onclick: () => player.playNote(saved[p]) }, `▶ ${p}: ${noteName(saved[p])}`)),
           kbBtn),
+        noteParts.length ? null : h('a', { class: 'link-btn note-hint', href: `#/setup/${id}` }, '+ Save my starting note'),
         kbWrap)),
-    h('a', { class: 'btn wide setup-link', href: `#/setup/${id}` }, '⚙ Set up this song (tracks, score, starting notes)'),
   ], { back: '#/', screen: 'play' });
 }
 

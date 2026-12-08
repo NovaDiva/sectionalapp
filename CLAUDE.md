@@ -114,7 +114,7 @@ bump VERSION in sw.js, update this file, commit + push to claude/choir-sectional
 publishes in ~1 min; check with the Actions "pages build and deployment" run). Tell Carol the new version
 number she should see at the bottom of Help.
 
-## Sectional Practice (phone/), started 17 Nov 2026 - practice-v6 (v2 new parts, v3 same-named tracks show their part, v4 bar message, v5 bar digits joined, v6 player copy with the unused two-tracks code), WAITING for Carol to try it on her iPhone
+## Sectional Practice (phone/), started 17 Nov 2026 - practice-v9 (v2 new parts, v3 same-named tracks show their part, v4 bar message, v5 bar digits joined, v6 '⚙ Set up' in the header, v7 Set up moved to the top of the song screen, v8 iPad-style light top strip, v9 player copy with the unused two-tracks code), WAITING for Carol to try it on her iPhone
 Address https://novadiva.github.io/sectionalapp/phone/ (folder in this repo, own home-screen icon "Practice").
 Carol's answers (17 Nov): for leaders AND choir members; each person adds their own files (MP3s from Files;
 no "leader sends a file" feature); no score viewing; timestamps only by reading the times printed on a
@@ -124,7 +124,18 @@ Kept: track buttons, start from top/letter/bar, Back 5s / Play-Pause / Again / S
 + one-octave keyboard (C-C, ◀ ▶), my parts + parts list, backup/restore (also restores an iPad "everything" backup;
 rehearsals left out). Left out: score view + mark-up, MARK/paste timestamps, Speak/voice, notes/summary/past.
 Screens: Songs (home, first-run "Which part do you sing?") -> song = practise screen -> ⚙ Set up (tracks, score
-with times, starting notes) ; Help. Switching track while playing carries on at the same place.
+with times, starting notes) ; Help.
+v6 (Carol 8 Dec: users didn't find the "⚙ Set up this song" button at the bottom, so couldn't manage a song):
+white "⚙ Set up" button in the black header, plus "+ Save my starting note" link when no note is saved.
+v7 (Carol 8 Dec, iPhone screenshot): the header button was half hidden by the iPhone's FADED status-bar area (on her
+iPhone the page runs under the status bar and fades into the header, like the iPad before v26). So the button is now a
+full-width "⚙ Set up this song / Add or change tracks, score, starting notes ›" card at the TOP of the song screen,
+below the header (.setup-top); the header button and the bottom button were removed. Keep buttons out of the header.
+v8 (Carol 8 Dec: "fix the header too, like the iPad"): phone --top-band = safe-area + 50px (same as the iPad's
+confirmed v26 header): light page-colour strip behind the status bar and its fade, then the black header with Back +
+title. Status bar style "default" and theme colour #f7f5f2 (as the iPad). Sideways (landscape, height <= 500px) the
+strip is 0 + safe-area, since the iPhone hides the status bar there. CONFIRMED by Carol on her iPhone (8 Dec):
+"v8 looks right". Keep this header layout and keep buttons out of the header. Switching track while playing carries on at the same place.
 Code: phone/js/app.js (screens), phone/js/db.js (own IndexedDB 'sectional-practice'), phone/js/player.js = EXACT
 copy of js/player.js (npm test fails if they differ: copy it over and bump both VERSIONs), phone/js/timestamps.js and
 pitch.js re-export ../../js/ ; app.js also imports ../../js/parts.js, commands.js, scoretimes.js. CSS = ../css/app.css
@@ -151,7 +162,7 @@ Mic/audio history and LESSONS:
   change as an opt-in setting she can switch back herself.
 - Keyboard-voice fallback is only sticky if the iPad refuses/can't listen; a slow start (6 s) falls back once.
 
-Version history: v37 'Play two tracks together' (Help switch, off by default; phone practice-v6 = player copy only); v36 'Use times from the score' moved to the top of the Timestamps screen; v35 bar numbers split into single digits are joined (phone practice-v5); v34 bar can't be found -> clear message instead of playing from the top (phone practice-v4); v33 same-named tracks show their part (phone practice-v3); v32 parts Middle Upper + Middle Lower (phone practice-v2); v31 rehearsal tab "▶ Play" renamed "🎵 Tracks"; v30 slim score player strip, tap score to hide it; v29 score labels with part times ("0:01 | S2 0:03"); v28 piano keyboard + starting notes; v27 Android steps in Help; v26 light top band above the black header (Carol: keep);
+Version history: v37 'Play two tracks together' (Help switch, off by default; phone practice-v9 = player copy only); v36 'Use times from the score' moved to the top of the Timestamps screen; v35 bar numbers split into single digits are joined (phone practice-v5); v34 bar can't be found -> clear message instead of playing from the top (phone practice-v4); v33 same-named tracks show their part (phone practice-v3); v32 parts Middle Upper + Middle Lower (phone practice-v2); v31 rehearsal tab "▶ Play" renamed "🎵 Tracks"; v30 slim score player strip, tap score to hide it; v29 score labels with part times ("0:01 | S2 0:03"); v28 piano keyboard + starting notes; v27 Android steps in Help; v26 light top band above the black header (Carol: keep);
 v25 header top padding; v24 black status strip (replaced by v26); v23 clearer Speak-a-note prompt;
 v22 Speak a note + Covered/Fix parked; v21 Hummingsong branding; v20 voice restored to v17; v17 silent warm-up;
 v13 keyboard-voice fallback; v12 speed; v11 add song mid-rehearsal; v10 score times; v9 rehearsal part choice;

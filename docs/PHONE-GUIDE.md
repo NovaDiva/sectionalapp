@@ -35,7 +35,7 @@ You then see only your tracks, plus tracks for everyone (full mix, piano). Chang
 - **⏪ 5s**, **▶ Play / ⏸ Pause**, **↺ Again** (back to where you last started), **⏹ Stop**.
 - **Speed:** tap **90%** … **50%** to slow down (the pitch stays the same). **Normal** goes back.
 - **Starting note:** tap the orange **▶ Alto 1: A4** button, or **🎹 Keyboard** for any note (**◀ Lower** / **Higher ▶** change octave).
-- To change tracks, the score or starting notes later: **⚙ Set up this song** at the bottom.
+- To add or change tracks, the score or starting notes: tap **⚙ Set up this song** at the top of the song screen.
 
 ## 5. Backup
 
