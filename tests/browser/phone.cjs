@@ -56,7 +56,7 @@ const BASE = 'http://localhost:8765';
   console.log('start buttons:', await page.locator('.col-a .start-btn').allTextContents());
   console.log('note buttons:', await page.locator('.note-row .start-btn').allTextContents());
   console.log('mini player hidden on song screen:', await page.isHidden('#mini'));
-  console.log('header Set up button:', await page.isVisible('#head-action'), await page.textContent('#head-action'), '| fits on screen:', await page.evaluate(() => document.querySelector('#head-action').getBoundingClientRect().right <= innerWidth));
+  console.log('Set up button at top, below header:', await page.evaluate(() => { const b = document.querySelector('.setup-top').getBoundingClientRect(); const hd = document.querySelector('.topbar').getBoundingClientRect(); return { visible: b.height > 0, belowHeader: b.top >= hd.bottom, aboveTracks: b.bottom <= document.querySelector('.phone-tracks').getBoundingClientRect().top }; }));
   await page.screenshot({ path: `${OUT}/phone-4-play.png` });
 
   await page.click('.track-btn:text-is("Full mix")');
@@ -115,9 +115,9 @@ const BASE = 'http://localhost:8765';
   await page.setViewportSize({ width: 390, height: 844 });
 
   // the header button opens Set up; hidden on other screens
-  await page.click('#head-action');
+  await page.click('.setup-top');
   await page.waitForSelector('text=🎵 Tracks');
-  console.log('header button -> set up screen; button hidden there:', await page.isHidden('#head-action'));
+  console.log('Set up button -> set up screen');
   await page.click('#back');
   await page.waitForSelector('.phone-tracks');
   // help + backup contents

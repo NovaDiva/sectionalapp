@@ -18,8 +18,6 @@ body.phone {
 .phone .topbar h1 { font-size: 19px; padding-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .phone .topbar .back { min-height: 44px; padding: 0 12px; flex: none; }
 .phone .topbar h1 { flex: 1; }
-/* "⚙ Set up" on the song screen: white on the black header so it stands out */
-.head-action { flex: none; min-height: 44px; padding: 0 12px; background: #fff; color: var(--brand-dark); border: 0; font-size: 16px; white-space: nowrap; }
 .note-hint { display: inline-flex; align-items: center; padding: 0; text-decoration: underline; }
 /* With Back showing, the logo makes room for the song title. */
 .phone .topbar:has(.back:not([hidden])) .brand-logo { display: none; }
@@ -79,7 +77,14 @@ body.phone {
 .phone .kb-range { font-size: 16px; }
 .phone .key.white { font-size: 15px; padding-bottom: 8px; }
 .phone .key.black { font-size: 10px; }
-.setup-link { min-height: 56px; }
+/* "Set up this song" at the top of the song screen */
+.setup-top { justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 14px; text-align: left;
+  border: 2px solid var(--brand); color: var(--brand-dark); background: #fff; }
+.setup-top .setup-icon { font-size: 26px; flex: none; }
+.setup-top .setup-words { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25; }
+.setup-top .setup-words b { font-size: 18px; }
+.setup-top .setup-words .small { font-weight: 500; color: var(--muted); }
+.setup-top .chev { font-size: 28px; flex: none; }
 
 /* set-up screen */
 .setup-row { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); }

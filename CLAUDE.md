@@ -102,7 +102,7 @@ bump VERSION in sw.js, update this file, commit + push to claude/choir-sectional
 publishes in ~1 min; check with the Actions "pages build and deployment" run). Tell Carol the new version
 number she should see at the bottom of Help.
 
-## Sectional Practice (phone/), started 17 Nov 2026 - practice-v6 (v2 new parts, v3 same-named tracks show their part, v4 bar message, v5 bar digits joined, v6 '⚙ Set up' button in the header), WAITING for Carol to try it on her iPhone
+## Sectional Practice (phone/), started 17 Nov 2026 - practice-v6 (v2 new parts, v3 same-named tracks show their part, v4 bar message, v5 bar digits joined, v6 '⚙ Set up' in the header, v7 Set up moved to the top of the song screen), WAITING for Carol to try it on her iPhone
 Address https://novadiva.github.io/sectionalapp/phone/ (folder in this repo, own home-screen icon "Practice").
 Carol's answers (17 Nov): for leaders AND choir members; each person adds their own files (MP3s from Files;
 no "leader sends a file" feature); no score viewing; timestamps only by reading the times printed on a
@@ -114,8 +114,13 @@ rehearsals left out). Left out: score view + mark-up, MARK/paste timestamps, Spe
 Screens: Songs (home, first-run "Which part do you sing?") -> song = practise screen -> ⚙ Set up (tracks, score
 with times, starting notes) ; Help.
 v6 (Carol 8 Dec: users didn't find the "⚙ Set up this song" button at the bottom, so couldn't manage a song):
-white "⚙ Set up" button on the right of the black header on the song screen (setScreen action option), plus
-"+ Save my starting note" link when no note is saved. The bottom button stays. Switching track while playing carries on at the same place.
+white "⚙ Set up" button in the black header, plus "+ Save my starting note" link when no note is saved.
+v7 (Carol 8 Dec, iPhone screenshot): the header button was half hidden by the iPhone's FADED status-bar area (on her
+iPhone the page runs under the status bar and fades into the header, like the iPad before v26). So the button is now a
+full-width "⚙ Set up this song / Add or change tracks, score, starting notes ›" card at the TOP of the song screen,
+below the header (.setup-top); the header button and the bottom button were removed. Keep buttons out of the header.
+The phone header itself (Back + title) is also partly in that fade; NOT changed (Carol only asked about Set up).
+If she wants it, the iPad's v26 fix (light --top-band strip above the black header) is the tested pattern. Switching track while playing carries on at the same place.
 Code: phone/js/app.js (screens), phone/js/db.js (own IndexedDB 'sectional-practice'), phone/js/player.js = EXACT
 copy of js/player.js (npm test fails if they differ: copy it over and bump both VERSIONs), phone/js/timestamps.js and
 pitch.js re-export ../../js/ ; app.js also imports ../../js/parts.js, commands.js, scoretimes.js. CSS = ../css/app.css

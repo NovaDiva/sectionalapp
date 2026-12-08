@@ -36,12 +36,8 @@ const main = () => document.getElementById('main');
 let cleanup = [];
 function onLeave(fn) { cleanup.push(fn); }
 
-// action: { label, href } puts a button on the right of the black header (e.g. "⚙ Set up").
-function setScreen(title, nodes, { back, screen = '', action = null } = {}) {
+function setScreen(title, nodes, { back, screen = '' } = {}) {
   document.getElementById('title').textContent = title;
-  const act = document.getElementById('head-action');
-  act.hidden = !action;
-  if (action) { act.textContent = action.label; act.href = action.href; act.setAttribute('aria-label', action.aria || action.label); }
   const backBtn = document.getElementById('back');
   backBtn.hidden = !back;
   backBtn.onclick = () => { location.hash = back; };
@@ -424,6 +420,12 @@ async function screenPlay(id) {
   renderTracks(); renderStarts(); renderNow();
 
   setScreen(song.title, [
+    // At the top, under the header (v7): at the bottom it wasn't found, and in the header the
+    // iPhone's faded status-bar area half hid it.
+    h('a', { class: 'btn wide setup-top', href: `#/setup/${id}`, 'aria-label': 'Set up this song: tracks, score, starting notes' },
+      h('span', { class: 'setup-icon' }, '⚙'),
+      h('span', { class: 'setup-words' }, h('b', {}, 'Set up this song'), h('span', { class: 'small' }, 'Add or change tracks, score, starting notes')),
+      h('span', { class: 'chev' }, '›')),
     h('div', { class: 'play-cols' },
       h('div', { class: 'play-panel col-a' },
         h('div', { class: 'panel-label' }, 'Track'),
@@ -444,9 +446,7 @@ async function screenPlay(id) {
           kbBtn),
         noteParts.length ? null : h('a', { class: 'link-btn note-hint', href: `#/setup/${id}` }, '+ Save my starting note'),
         kbWrap)),
-    h('a', { class: 'btn wide setup-link', href: `#/setup/${id}` }, '⚙ Set up this song (tracks, score, starting notes)'),
-  ], { back: '#/', screen: 'play',
-    action: { label: '⚙ Set up', href: `#/setup/${id}`, aria: 'Set up this song: tracks, score, starting notes' } });
+  ], { back: '#/', screen: 'play' });
 }
 
 // ---------------------------------------------------------------- Song: set up
