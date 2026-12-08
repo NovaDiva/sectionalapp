@@ -31,6 +31,7 @@ Live at https://novadiva.github.io/sectionalapp/ (GitHub Pages, served from bran
   Tracks whose times were read BEFORE v35 keep the wrong bars: re-read via ⏱ Timestamps -> 📄 Use times from the score.
   v36: Carol couldn't find "📄 Use times from the score" (it was at the bottom, under the marks list). When the song
   has a score, it is now a big button in its own card at the TOP of the Timestamps screen (bottom copy removed).
+  Carol (8 Dec, after re-reading the score times on v36): "Running well now" -> bar playback CONFIRMED on her iPad.
 - Rehearsal "🎵 Tracks" tab (v31; was "▶ Play", Carol tapped it thinking it played; internal key still 'play'): big track buttons (track names, choice stays per song), Start-from buttons
   (top / letters / bar box), big Speak/Stop/Again/Back 5s, a type box, then the chat log.
   The 🎤 voice button can be switched off in Help (Bluetooth speakers drop when the mic is used).
