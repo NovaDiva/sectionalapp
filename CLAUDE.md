@@ -29,6 +29,8 @@ Live at https://novadiva.github.io/sectionalapp/ (GitHub Pages, served from bran
   scoretimes.js joinDigits() joins digit items on the same line (|dy|<=1, same h, gap <= 0.8*h) keeping item order
   (the reader relies on it: first label = bar 1). Now reads 1,3,6,9,12,15,...,52, repeat 24..33, 56,61,64.
   Tracks whose times were read BEFORE v35 keep the wrong bars: re-read via ⏱ Timestamps -> 📄 Use times from the score.
+  v36: Carol couldn't find "📄 Use times from the score" (it was at the bottom, under the marks list). When the song
+  has a score, it is now a big button in its own card at the TOP of the Timestamps screen (bottom copy removed).
 - Rehearsal "🎵 Tracks" tab (v31; was "▶ Play", Carol tapped it thinking it played; internal key still 'play'): big track buttons (track names, choice stays per song), Start-from buttons
   (top / letters / bar box), big Speak/Stop/Again/Back 5s, a type box, then the chat log.
   The 🎤 voice button can be switched off in Help (Bluetooth speakers drop when the mic is used).
@@ -76,7 +78,7 @@ Live at https://novadiva.github.io/sectionalapp/ (GitHub Pages, served from bran
   and shows a "Tap to update" banner, so leaders never need to reopen the link (that makes a new, empty copy).
 - iPad audio must start from a tap: keep `player.prepare()` before commands and `player.unlock()` on the mic tap.
 
-## Status (v35, 8 Dec 2026) - WAITING for Carol's feedback after her next real rehearsal
+## Status (v36, 8 Dec 2026) - WAITING for Carol's feedback after her next real rehearsal
 Live: songs/scores/tracks; timestamps (tap-along MARK, paste table, read times printed on the score);
 rehearsal (part choice, track buttons, start-from letters/bar, Speak/Stop/Again/Back 5s, speed 50-100%,
 + Add song mid-rehearsal); Notes tab with "Speak a note" (keyboard dictation); score viewer + mark-up
@@ -136,7 +138,7 @@ Mic/audio history and LESSONS:
   change as an opt-in setting she can switch back herself.
 - Keyboard-voice fallback is only sticky if the iPad refuses/can't listen; a slow start (6 s) falls back once.
 
-Version history: v35 bar numbers split into single digits are joined (phone practice-v5); v34 bar can't be found -> clear message instead of playing from the top (phone practice-v4); v33 same-named tracks show their part (phone practice-v3); v32 parts Middle Upper + Middle Lower (phone practice-v2); v31 rehearsal tab "▶ Play" renamed "🎵 Tracks"; v30 slim score player strip, tap score to hide it; v29 score labels with part times ("0:01 | S2 0:03"); v28 piano keyboard + starting notes; v27 Android steps in Help; v26 light top band above the black header (Carol: keep);
+Version history: v36 'Use times from the score' moved to the top of the Timestamps screen; v35 bar numbers split into single digits are joined (phone practice-v5); v34 bar can't be found -> clear message instead of playing from the top (phone practice-v4); v33 same-named tracks show their part (phone practice-v3); v32 parts Middle Upper + Middle Lower (phone practice-v2); v31 rehearsal tab "▶ Play" renamed "🎵 Tracks"; v30 slim score player strip, tap score to hide it; v29 score labels with part times ("0:01 | S2 0:03"); v28 piano keyboard + starting notes; v27 Android steps in Help; v26 light top band above the black header (Carol: keep);
 v25 header top padding; v24 black status strip (replaced by v26); v23 clearer Speak-a-note prompt;
 v22 Speak a note + Covered/Fix parked; v21 Hummingsong branding; v20 voice restored to v17; v17 silent warm-up;
 v13 keyboard-voice fallback; v12 speed; v11 add song mid-rehearsal; v10 score times; v9 rehearsal part choice;

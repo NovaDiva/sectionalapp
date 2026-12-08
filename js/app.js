@@ -549,7 +549,9 @@ async function screenMarks(trackId) {
   const track = await db.get('items', trackId);
   if (!track) { location.hash = '#/songs'; return; }
   const song = await db.get('songs', track.songId);
-  const siblings = (await db.itemsForSong(track.songId)).filter((i) => i.kind === 'track' && i.id !== track.id);
+  const songItems = await db.itemsForSong(track.songId);
+  const siblings = songItems.filter((i) => i.kind === 'track' && i.id !== track.id);
+  const scores = songItems.filter((i) => i.kind === 'score');
   track.marks = sortMarks(track.marks || []);
   await player.prepare(track);
   player.load(track, song.title);
@@ -652,7 +654,16 @@ async function screenMarks(trackId) {
   onLeave(off);
   renderList();
 
+  const readScore = async () => {
+    const marks = await importScoreTimes(track, scores);
+    if (marks) { track.marks = marks; renderList(); }
+  };
   setScreen(`Timestamps · ${track.name}`, [
+    // v36: Carol couldn't find this button at the bottom (under a long list of marks), so it comes first.
+    scores.length ? h('div', { class: 'card' },
+      h('h2', {}, '📄 Times printed on the score'),
+      h('p', {}, 'If your score has the times printed on it, tap here. The app reads the times, bars and letters for this track.'),
+      h('button', { class: 'btn primary big wide', onclick: readScore }, '📄 Use times from the score')) : null,
     h('div', { class: 'card' },
       h('div', { class: 'muted' }, song.title),
       h('details', { class: 'howto' }, h('summary', {}, 'How to make timestamps'),
@@ -678,11 +689,7 @@ async function screenMarks(trackId) {
       listEl,
       h('div', { class: 'row wrap' },
         h('button', { class: 'btn', onclick: copyFrom }, '⧉ Copy from another track'),
-        h('button', { class: 'btn', onclick: async () => {
-          const scores = (await db.itemsForSong(track.songId)).filter((i) => i.kind === 'score');
-          const marks = await importScoreTimes(track, scores);
-          if (marks) { track.marks = marks; renderList(); }
-        } }, '📄 Use times from the score'),
+        scores.length ? null : h('button', { class: 'btn', onclick: readScore }, '📄 Use times from the score'),
         h('button', { class: 'btn', onclick: pasteTable }, '📋 Paste a table'),
         h('button', { class: 'btn danger', onclick: async () => {
           if (!track.marks.length || !confirm('Delete all marks on this track?')) return;
