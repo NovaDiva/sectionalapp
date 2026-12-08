@@ -122,7 +122,8 @@ below the header (.setup-top); the header button and the bottom button were remo
 v8 (Carol 8 Dec: "fix the header too, like the iPad"): phone --top-band = safe-area + 50px (same as the iPad's
 confirmed v26 header): light page-colour strip behind the status bar and its fade, then the black header with Back +
 title. Status bar style "default" and theme colour #f7f5f2 (as the iPad). Sideways (landscape, height <= 500px) the
-strip is 0 + safe-area, since the iPhone hides the status bar there. To check on her iPhone: Back/title fully clear. Switching track while playing carries on at the same place.
+strip is 0 + safe-area, since the iPhone hides the status bar there. CONFIRMED by Carol on her iPhone (8 Dec):
+"v8 looks right". Keep this header layout and keep buttons out of the header. Switching track while playing carries on at the same place.
 Code: phone/js/app.js (screens), phone/js/db.js (own IndexedDB 'sectional-practice'), phone/js/player.js = EXACT
 copy of js/player.js (npm test fails if they differ: copy it over and bump both VERSIONs), phone/js/timestamps.js and
 pitch.js re-export ../../js/ ; app.js also imports ../../js/parts.js, commands.js, scoretimes.js. CSS = ../css/app.css
