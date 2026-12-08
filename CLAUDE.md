@@ -102,7 +102,7 @@ bump VERSION in sw.js, update this file, commit + push to claude/choir-sectional
 publishes in ~1 min; check with the Actions "pages build and deployment" run). Tell Carol the new version
 number she should see at the bottom of Help.
 
-## Sectional Practice (phone/), started 17 Nov 2026 - practice-v5 (v2 new parts, v3 same-named tracks show their part, v4 bar message, v5 bar digits joined), WAITING for Carol to try it on her iPhone
+## Sectional Practice (phone/), started 17 Nov 2026 - practice-v6 (v2 new parts, v3 same-named tracks show their part, v4 bar message, v5 bar digits joined, v6 '⚙ Set up' button in the header), WAITING for Carol to try it on her iPhone
 Address https://novadiva.github.io/sectionalapp/phone/ (folder in this repo, own home-screen icon "Practice").
 Carol's answers (17 Nov): for leaders AND choir members; each person adds their own files (MP3s from Files;
 no "leader sends a file" feature); no score viewing; timestamps only by reading the times printed on a
@@ -112,7 +112,10 @@ Kept: track buttons, start from top/letter/bar, Back 5s / Play-Pause / Again / S
 + one-octave keyboard (C-C, ◀ ▶), my parts + parts list, backup/restore (also restores an iPad "everything" backup;
 rehearsals left out). Left out: score view + mark-up, MARK/paste timestamps, Speak/voice, notes/summary/past.
 Screens: Songs (home, first-run "Which part do you sing?") -> song = practise screen -> ⚙ Set up (tracks, score
-with times, starting notes) ; Help. Switching track while playing carries on at the same place.
+with times, starting notes) ; Help.
+v6 (Carol 8 Dec: users didn't find the "⚙ Set up this song" button at the bottom, so couldn't manage a song):
+white "⚙ Set up" button on the right of the black header on the song screen (setScreen action option), plus
+"+ Save my starting note" link when no note is saved. The bottom button stays. Switching track while playing carries on at the same place.
 Code: phone/js/app.js (screens), phone/js/db.js (own IndexedDB 'sectional-practice'), phone/js/player.js = EXACT
 copy of js/player.js (npm test fails if they differ: copy it over and bump both VERSIONs), phone/js/timestamps.js and
 pitch.js re-export ../../js/ ; app.js also imports ../../js/parts.js, commands.js, scoretimes.js. CSS = ../css/app.css

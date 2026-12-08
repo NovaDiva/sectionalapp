@@ -36,8 +36,12 @@ const main = () => document.getElementById('main');
 let cleanup = [];
 function onLeave(fn) { cleanup.push(fn); }
 
-function setScreen(title, nodes, { back, screen = '' } = {}) {
+// action: { label, href } puts a button on the right of the black header (e.g. "⚙ Set up").
+function setScreen(title, nodes, { back, screen = '', action = null } = {}) {
   document.getElementById('title').textContent = title;
+  const act = document.getElementById('head-action');
+  act.hidden = !action;
+  if (action) { act.textContent = action.label; act.href = action.href; act.setAttribute('aria-label', action.aria || action.label); }
   const backBtn = document.getElementById('back');
   backBtn.hidden = !back;
   backBtn.onclick = () => { location.hash = back; };
@@ -438,9 +442,11 @@ async function screenPlay(id) {
           noteParts.map((p) => h('button', { class: 'start-btn note-btn', 'aria-label': `Play ${p} starting note`,
             onclick: () => player.playNote(saved[p]) }, `▶ ${p}: ${noteName(saved[p])}`)),
           kbBtn),
+        noteParts.length ? null : h('a', { class: 'link-btn note-hint', href: `#/setup/${id}` }, '+ Save my starting note'),
         kbWrap)),
     h('a', { class: 'btn wide setup-link', href: `#/setup/${id}` }, '⚙ Set up this song (tracks, score, starting notes)'),
-  ], { back: '#/', screen: 'play' });
+  ], { back: '#/', screen: 'play',
+    action: { label: '⚙ Set up', href: `#/setup/${id}`, aria: 'Set up this song: tracks, score, starting notes' } });
 }
 
 // ---------------------------------------------------------------- Song: set up

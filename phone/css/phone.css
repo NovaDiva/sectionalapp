@@ -17,6 +17,10 @@ body.phone {
 .phone .brand-logo { height: 34px; }
 .phone .topbar h1 { font-size: 19px; padding-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .phone .topbar .back { min-height: 44px; padding: 0 12px; flex: none; }
+.phone .topbar h1 { flex: 1; }
+/* "⚙ Set up" on the song screen: white on the black header so it stands out */
+.head-action { flex: none; min-height: 44px; padding: 0 12px; background: #fff; color: var(--brand-dark); border: 0; font-size: 16px; white-space: nowrap; }
+.note-hint { display: inline-flex; align-items: center; padding: 0; text-decoration: underline; }
 /* With Back showing, the logo makes room for the song title. */
 .phone .topbar:has(.back:not([hidden])) .brand-logo { display: none; }
 .phone .topbar:has(.back:not([hidden])) h1 { border-left: 0; padding-left: 0; }
