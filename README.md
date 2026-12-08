@@ -8,6 +8,7 @@ A simple iPad/tablet app for choir sectional leaders:
 - **Parts**: each leader picks the part(s) they lead (Soprano 1/2, Alto 1/2, Tops, Middles, Middle Upper, Middle Lower, Lowers) and sees only those tracks plus the full mix.
 - **Score mark-up**: pen, highlighter and typed notes on the score (finger or Apple Pencil). Times printed on a score can be read in as timestamps.
 - **Speed**: slow tracks down (90% to 50%) without changing the pitch.
+- **Two tracks together** (optional, switch on in Help): play e.g. Middle Upper and Middle Lower at the same time, in step.
 - **Finish & share**: one tap makes a summary you can send by email, Messages or WhatsApp.
 
 Everything stays **on each leader's own iPad**. There's no login, no server and no internet needed once it's installed. The **Help** tab has back-up and restore (to Files / iCloud Drive), which you can also use to copy a setup to another iPad.

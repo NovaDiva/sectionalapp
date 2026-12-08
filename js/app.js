@@ -435,6 +435,7 @@ async function screenSong(id) {
   const playTrack = async (t) => {
     if (player.state.track?.id === t.id) { player.toggle(); return; }
     await player.prepare(t);
+    if (player.getPartner()) player.setPartner(null); // the song page plays one track
     player.playFrom(t, 0, null, song.title);
   };
 
@@ -554,6 +555,7 @@ async function screenMarks(trackId) {
   const scores = songItems.filter((i) => i.kind === 'score');
   track.marks = sortMarks(track.marks || []);
   await player.prepare(track);
+  if (player.getPartner()) player.setPartner(null); // timestamps: always one track on its own
   player.load(track, song.title);
 
   const save = async () => { track.marks = sortMarks(track.marks); await db.put('items', track); };
@@ -799,6 +801,9 @@ const HELP = [
   'Letters and bars need the track\'s timestamps (🎼 Songs → ⏱ Timestamps).',
 ].filter((l) => l != null).join('\n');
 
+// v37: "Play two tracks together" (Help). Off unless switched on; stays per iPad.
+const twoTracksOn = () => { try { return localStorage.getItem('twoTracks') === '1'; } catch { return false; } };
+
 async function screenRehearsal(id, tab = 'play') {
   const r = await db.get('rehearsals', id);
   if (!r) { location.hash = '#/'; return; }
@@ -811,7 +816,7 @@ async function screenRehearsal(id, tab = 'play') {
 
   // Load every track into memory so commands start instantly.
   let ready = false;
-  const loading = Promise.all(songs.flatMap((s) => s.tracks.map((t) => player.prepare(t)))).then(() => { ready = true; });
+  const loading = Promise.all(songs.flatMap((s) => (s.allTracks || s.tracks).map((t) => player.prepare(t)))).then(() => { ready = true; });
 
   // ---- command handling (shared with the score viewer)
   const logEl = h('div', { class: 'chat' });
@@ -844,6 +849,7 @@ async function screenRehearsal(id, tab = 'play') {
           loading.then(() => addLog('app', 'Tracks ready.'));
           break;
         }
+        syncPartner(song, track);
         player.playFrom(track, a.start, a.end, song.title, { settle: fromVoice });
         const changed = r.currentSongId !== song.id || chosenTrack(song)?.id !== track.id;
         r.currentSongId = song.id;
@@ -897,9 +903,20 @@ async function screenRehearsal(id, tab = 'play') {
     return song.tracks.find((t) => t.id === r.trackFor[song.id])
       || song.tracks.find((t) => /full|all|mix|tutti/i.test(t.name)) || song.tracks[0];
   }
+  // ---- second track together (v37, opt-in: Help -> "Play two tracks together")
+  r.withFor = r.withFor || {};
+  function partnerTrack(song, main = chosenTrack(song)) {
+    if (!twoTracksOn() || !song || !main) return null;
+    return (song.allTracks || song.tracks).find((t) => t.id === r.withFor[song.id] && t.id !== main.id) || null;
+  }
+  function syncPartner(song = curSong(), main = chosenTrack(song)) {
+    if (!twoTracksOn() && !player.getPartner()) return; // setting off: never touch the second player
+    player.setPartner(main, partnerTrack(song, main));
+  }
   const refreshers = new Set();
   function refreshControls() { refreshers.forEach((fn) => fn()); }
   onLeave(() => refreshers.clear());
+  refreshers.add(() => syncPartner());
 
   // Play the chosen track directly (used by the buttons, no typing needed).
   function playChosen(start, end, desc) {
@@ -907,8 +924,10 @@ async function screenRehearsal(id, tab = 'play') {
     const track = chosenTrack(song);
     if (!track) { addLog('app', 'This song has no tracks yet. Add them on the Songs page.'); return; }
     if (!player.isPrepared(track)) { addLog('app', 'Still loading the tracks. Try again in a moment.'); return; }
+    syncPartner(song, track);
     player.playFrom(track, start, end, song.title);
-    addLog('app', `Playing ${song.title} · ${track.name} ${desc} (${formatTime(start)}).`);
+    const with2 = partnerTrack(song, track);
+    addLog('app', `Playing ${song.title} · ${track.name}${with2 ? ` + ${with2.name}` : ''} ${desc} (${formatTime(start)}).`);
     save();
   }
 
@@ -926,6 +945,49 @@ async function screenRehearsal(id, tab = 'play') {
     };
     refreshers.add(render); render();
     return el;
+  }
+
+  // "Together with": a second track that plays at the same time (only when switched on in Help).
+  function withButtons(cls = '') {
+    const el = h('div', { class: `with-row ${cls}` });
+    const render = () => {
+      const song = curSong();
+      const main = chosenTrack(song);
+      const others = twoTracksOn() && song ? (song.allTracks || song.tracks).filter((t) => t.id !== main?.id) : [];
+      if (!others.length) { fill(el); el.hidden = true; return; }
+      el.hidden = false;
+      const cur = partnerTrack(song, main);
+      const pick = (t) => () => {
+        r.withFor[song.id] = t ? t.id : null; save(); refreshControls();
+        toast(t ? `${main.name} + ${t.name} together` : `${main.name} on its own`);
+      };
+      fill(el,
+        h('span', { class: 'with-label' }, 'Together with:'),
+        h('button', { class: `with-btn ${cur ? '' : 'on'}`, 'aria-pressed': cur ? 'false' : 'true', onclick: pick(null) }, 'Nothing'),
+        others.map((t) => h('button', { class: `with-btn ${cur?.id === t.id ? 'on' : ''}`, 'aria-pressed': cur?.id === t.id ? 'true' : 'false', onclick: pick(t) },
+          `+ ${trackLabel(t, song.allTracks || song.tracks)}`)));
+    };
+    refreshers.add(render); render();
+    return el;
+  }
+  function withSelect() {
+    const sel = h('select', { class: 'strip-track strip-with', 'aria-label': 'Second track, together with the first', onchange: () => {
+      const song = curSong();
+      r.withFor[song.id] = sel.value || null; save(); refreshControls();
+      const t = partnerTrack(song);
+      toast(t ? `${chosenTrack(song).name} + ${t.name} together` : `${chosenTrack(song).name} on its own`);
+    } });
+    const render = () => {
+      const song = curSong();
+      const main = chosenTrack(song);
+      const others = twoTracksOn() && song ? (song.allTracks || song.tracks).filter((t) => t.id !== main?.id) : [];
+      sel.hidden = !others.length;
+      fill(sel, h('option', { value: '' }, '＋ Nothing'),
+        others.map((t) => h('option', { value: t.id }, `+ ${trackLabel(t, song.allTracks || song.tracks)}`)));
+      sel.value = partnerTrack(song, main)?.id || '';
+    };
+    refreshers.add(render); render();
+    return sel;
   }
 
   // The track as one button (a list to pick from), for the slim score strip.
@@ -1118,6 +1180,7 @@ async function screenRehearsal(id, tab = 'play') {
       return h('div', { class: 'play-panel compact strip' },
         h('div', { class: 'strip-row' },
           trackSelect(),
+          withSelect(),
           h('div', { class: 'strip-starts' }, startButtons('compact')),
           controlButtons(input, go, true, { showVoiceTip, setDictating: (v) => { dictating = v; } }),
           moreBtn),
@@ -1133,6 +1196,7 @@ async function screenRehearsal(id, tab = 'play') {
             } }, r.showAllParts ? 'Show only my parts' : 'Show all parts')
           : null),
       trackButtons(compact ? 'compact' : ''),
+      withButtons(compact ? 'compact' : ''),
       compact ? null : h('div', { class: 'panel-label' }, 'Start from'),
       startButtons(compact ? 'compact' : ''),
       compact ? null : h('div', { class: 'panel-label' }, 'Starting note'),
@@ -1458,6 +1522,17 @@ async function screenMore() {
         setChoirParts([...choirParts(), name.trim()]);
         screenMore();
       } }, '+ Add a part')),
+    h('div', { class: 'card' },
+      h('h2', {}, '🎶 Play two tracks together'),
+      h('label', { class: 'row check' },
+        h('input', { type: 'checkbox', checked: twoTracksOn(),
+          onchange: (e) => {
+            localStorage.setItem('twoTracks', e.target.checked ? '1' : '0');
+            if (!e.target.checked && player.getPartner()) player.setPartner(null);
+            toast(e.target.checked ? 'Two tracks together: on' : 'Two tracks together: off');
+          } }),
+        h('span', {}, 'Let me play a second track at the same time (e.g. Middle Upper + Middle Lower)')),
+      h('p', { class: 'small' }, 'In a rehearsal, under the track buttons, tap "Together with" and choose the second track. Both play, stop, jump and slow down together. Try it at home first; if the sound misbehaves, switch this off again.')),
     h('div', { class: 'card' },
       h('h2', {}, '🎤 Voice button'),
       h('label', { class: 'row check' },

@@ -54,6 +54,18 @@ Live at https://novadiva.github.io/sectionalapp/ (GitHub Pages, served from bran
   Each leader picks "my parts" (first-run card / Help), and only those tracks show, plus tracks for everyone
   (item.part = null: full mix, piano). Track part is guessed from the name and can be changed on the song page.
   Parts list is editable in Help and travels in backups; "my parts" stays per iPad (localStorage). See js/parts.js.
+- Two tracks together (v37, Carol 8 Dec: a leader asked to play upper + lower of a split part at once; Carol chose
+  "build it with an on/off switch in Help"). OFF by default (localStorage 'twoTracks'='1' when on, per iPad).
+  player.js: a SECOND plain Audio element `partner` FOLLOWS the main one (events play/playing/pause/ended/seeked,
+  ratechange, drift > 0.12 s pulled back max every 1.5 s); setPartner(main, item|null) / getPartner(). Started
+  synchronously inside the same tap as the main track (playFrom/resume/toggle call partnerFollow), unlocked with a
+  SILENT clip (never the real track) from the tap that chooses it and from the mic tap (only if a partner is set).
+  During the voice warm-up (settling / silence) the partner stays paused, then starts with the track.
+  With the setting off nothing touches the partner player (app only calls setPartner when on or to clear it).
+  app.js: r.withFor[songId] = second track id; "Together with:" buttons under the track buttons (all the song's
+  tracks, not only my parts; all prepared at load) + a white dashed select in the score strip. Song page and
+  Timestamps screen clear the partner (one track). Phone app: same player.js copy, no UI (partner never set).
+  Test: tests/browser/twotracks.cjs. NOT yet tried on Carol's iPad (two sounds at once + Bluetooth): ask her.
 - Rehearsal record: notes (typed, or 🎤 Speak a note = keyboard dictation into the note box; no extra mic code).
   PARKED (v22, Carol): "✓ Covered" and "🔧 Fix next time" tabs are switched off via FEATURES in js/app.js;
   code + data kept; how to restore is in docs/PARKED-FEATURES.md. While parked, "fix: …" saves a note.
@@ -79,7 +91,7 @@ Live at https://novadiva.github.io/sectionalapp/ (GitHub Pages, served from bran
   and shows a "Tap to update" banner, so leaders never need to reopen the link (that makes a new, empty copy).
 - iPad audio must start from a tap: keep `player.prepare()` before commands and `player.unlock()` on the mic tap.
 
-## Status (v36, 8 Dec 2026) - WAITING for Carol's feedback after her next real rehearsal
+## Status (v37, 8 Dec 2026) - WAITING for Carol's feedback after her next real rehearsal
 Live: songs/scores/tracks; timestamps (tap-along MARK, paste table, read times printed on the score);
 rehearsal (part choice, track buttons, start-from letters/bar, Speak/Stop/Again/Back 5s, speed 50-100%,
 + Add song mid-rehearsal); Notes tab with "Speak a note" (keyboard dictation); score viewer + mark-up
@@ -102,7 +114,7 @@ bump VERSION in sw.js, update this file, commit + push to claude/choir-sectional
 publishes in ~1 min; check with the Actions "pages build and deployment" run). Tell Carol the new version
 number she should see at the bottom of Help.
 
-## Sectional Practice (phone/), started 17 Nov 2026 - practice-v5 (v2 new parts, v3 same-named tracks show their part, v4 bar message, v5 bar digits joined), WAITING for Carol to try it on her iPhone
+## Sectional Practice (phone/), started 17 Nov 2026 - practice-v6 (v2 new parts, v3 same-named tracks show their part, v4 bar message, v5 bar digits joined, v6 player copy with the unused two-tracks code), WAITING for Carol to try it on her iPhone
 Address https://novadiva.github.io/sectionalapp/phone/ (folder in this repo, own home-screen icon "Practice").
 Carol's answers (17 Nov): for leaders AND choir members; each person adds their own files (MP3s from Files;
 no "leader sends a file" feature); no score viewing; timestamps only by reading the times printed on a
@@ -139,7 +151,7 @@ Mic/audio history and LESSONS:
   change as an opt-in setting she can switch back herself.
 - Keyboard-voice fallback is only sticky if the iPad refuses/can't listen; a slow start (6 s) falls back once.
 
-Version history: v36 'Use times from the score' moved to the top of the Timestamps screen; v35 bar numbers split into single digits are joined (phone practice-v5); v34 bar can't be found -> clear message instead of playing from the top (phone practice-v4); v33 same-named tracks show their part (phone practice-v3); v32 parts Middle Upper + Middle Lower (phone practice-v2); v31 rehearsal tab "▶ Play" renamed "🎵 Tracks"; v30 slim score player strip, tap score to hide it; v29 score labels with part times ("0:01 | S2 0:03"); v28 piano keyboard + starting notes; v27 Android steps in Help; v26 light top band above the black header (Carol: keep);
+Version history: v37 'Play two tracks together' (Help switch, off by default; phone practice-v6 = player copy only); v36 'Use times from the score' moved to the top of the Timestamps screen; v35 bar numbers split into single digits are joined (phone practice-v5); v34 bar can't be found -> clear message instead of playing from the top (phone practice-v4); v33 same-named tracks show their part (phone practice-v3); v32 parts Middle Upper + Middle Lower (phone practice-v2); v31 rehearsal tab "▶ Play" renamed "🎵 Tracks"; v30 slim score player strip, tap score to hide it; v29 score labels with part times ("0:01 | S2 0:03"); v28 piano keyboard + starting notes; v27 Android steps in Help; v26 light top band above the black header (Carol: keep);
 v25 header top padding; v24 black status strip (replaced by v26); v23 clearer Speak-a-note prompt;
 v22 Speak a note + Covered/Fix parked; v21 Hummingsong branding; v20 voice restored to v17; v17 silent warm-up;
 v13 keyboard-voice fallback; v12 speed; v11 add song mid-rehearsal; v10 score times; v9 rehearsal part choice;

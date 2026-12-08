@@ -52,6 +52,7 @@ Tips:
      Letters and bars need that track's timestamps. Without them, only "From the top" works.
    - **Starting note:** tap the orange **▶ Middles: A4** button (your part and its saved note) to give the note. Tap **🎹 Keyboard** to show a piano keyboard and tap any note. You can also say "starting note" or "give me the note".
    - Use the big **⏹ Stop**, **↺ Again** and **⏪ Back 5s** buttons.
+   - **Two tracks together** (e.g. Middle Upper + Middle Lower): first switch it on in **❔ Help → 🎶 Play two tracks together**. Then, under the track buttons, tap **Together with:** and choose the second track. Both play, stop, jump and slow down together. Tap **Nothing** to go back to one track. Try it at home first; if the sound misbehaves, switch it off again in Help.
    - **Speed:** tap **90%**, **80%**, **70%**, **60%** or **50%** to slow the track down (the pitch stays the same). Tap **Normal** to go back. The speed stays until you change it, and shows in the player at the bottom (e.g. "· 80%"). You can also say "slower", "half speed", "speed 80" or "normal speed".
 3. **Voice (optional):** tap **🎤 Speak** and say e.g. "letter B", "bar 32", "alto 2 bar 32", "first altos letter C" or "middles from the top". Saying a part switches to that track.
    - If a green box appears saying **"Now tap the 🎤 on the keyboard and speak"**, this iPad uses the keyboard's own microphone. Tap the 🎤 key next to the space bar and speak. When you stop talking, the app plays it by itself (no need to tap Go).

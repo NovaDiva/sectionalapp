@@ -190,6 +190,7 @@ export function playFrom(item, start = 0, end = null, songTitle = '', { settle =
   setSoundMode('playback');
   applySpeed();
   audio.play().catch(() => {});
+  if (partnerFor) partnerFollow(); // second track: start it inside the same tap (iPad rule)
   emit();
   return true;
 }
@@ -200,6 +201,7 @@ const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAE
 let unlocked = false;
 export function unlock() {
   unlockNotes();
+  if (partnerFor) unlockPartner(); // only when a second track is chosen (setting on)
   if (unlocked) return;
   unlocked = true;
   if (audio.src) {
@@ -277,10 +279,10 @@ export function resume({ settle = false } = {}) {
   stopAt = null;
   setSoundMode('playback');
   if (settle) startSettled(state.track, audio.currentTime || 0, null, state.songTitle);
-  else audio.play().catch(() => {});
+  else { audio.play().catch(() => {}); if (partnerFor) partnerFollow(); }
 }
 export function toggle() {
-  if (settling) { cancelSettle(); audio.play().catch(() => {}); emit(); return; }
+  if (settling) { cancelSettle(); audio.play().catch(() => {}); if (partnerFor) partnerFollow(); emit(); return; }
   audio.paused ? resume() : pause();
 }
 export function seekBy(sec) {
@@ -293,7 +295,8 @@ export function stop() { stopNotes(); cancelSettle(); audio.pause(); stopAt = nu
 
 export function describe() {
   if (!state.track) return '';
-  return `${state.songTitle ? state.songTitle + ' · ' : ''}${state.track.name}${speed !== 1 ? ` · ${speedLabel()}` : ''}`;
+  const with2 = partnerFor && partnerFor.trackId === state.track.id ? ` + ${partnerFor.item.name}` : '';
+  return `${state.songTitle ? state.songTitle + ' · ' : ''}${state.track.name}${with2}${speed !== 1 ? ` · ${speedLabel()}` : ''}`;
 }
 export function timeText() { return `${formatTime(state.time)} / ${formatTime(state.duration)}`; }
 
@@ -302,9 +305,79 @@ export function forget(item) {
   const url = urls.get(item.blobId);
   if (!url) return;
   if (state.track?.id === item.id) { audio.pause(); audio.removeAttribute('src'); state.track = null; emit(); }
+  if (partnerFor && (partnerFor.item.id === item.id || partnerFor.trackId === item.id)) { partnerFor = null; partner.pause(); partner.removeAttribute('src'); }
   URL.revokeObjectURL(url);
   urls.delete(item.blobId);
 }
 
+// ---- a second track playing together with the first (v37, opt-in: Help -> "Play two tracks together")
+// E.g. Middle Upper + Middle Lower. A separate plain audio element FOLLOWS the main one: it starts,
+// pauses, seeks and changes speed with it, and is pulled back if it drifts. Nothing here runs unless
+// setPartner() was given a track, so with the setting off the player works exactly as before.
+const partner = new Audio();
+partner.preload = 'auto';
+let partnerFor = null; // { trackId (main track), item (second track) }
+let lastNudge = 0;
+function partnerUrl() { return partnerFor ? urls.get(partnerFor.item.blobId) : null; }
+function partnerActive() {
+  return !!partnerFor && !settling && !!state.track && state.track.id === partnerFor.trackId
+    && !!partnerUrl() && audio.src === urls.get(state.track.blobId);
+}
+function partnerAlign() {
+  if (partner.readyState >= 1) partner.currentTime = Math.min(audio.currentTime || 0, partner.duration || Infinity);
+}
+function partnerRate() {
+  partner.preservesPitch = true;
+  partner.webkitPreservesPitch = true;
+  partner.defaultPlaybackRate = audio.playbackRate;
+  partner.playbackRate = audio.playbackRate;
+}
+function partnerFollow() {
+  if (!partnerActive()) { if (!partner.paused) partner.pause(); return; }
+  const url = partnerUrl();
+  if (partner.src !== url) partner.src = url;
+  partnerRate();
+  partnerAlign();
+  if (!audio.paused && partner.paused) partner.play().catch(() => {});
+  if (audio.paused && !partner.paused) partner.pause();
+}
+partner.addEventListener('loadedmetadata', () => { if (partnerActive()) partnerAlign(); });
+// iPad: each audio player must first play from a tap. A silent clip does it (never the real track,
+// which would blip). Called from the mic tap (unlock) and from the tap that chooses the second track.
+let partnerUnlocked = false;
+function unlockPartner() {
+  if (partnerUnlocked) return;
+  partnerUnlocked = true;
+  if (partner.src && partner.src !== SILENT_WAV) return; // already holds a track: it was started by a tap before
+  partner.src = SILENT_WAV;
+  partner.play().then(() => { if (partner.src === SILENT_WAV) partner.pause(); })
+    .catch((e) => { if (e && e.name === 'NotAllowedError') partnerUnlocked = false; });
+}
+partner.addEventListener('playing', () => { partnerUnlocked = true; });
+['play', 'playing', 'pause', 'ended', 'seeked'].forEach((e) => audio.addEventListener(e, partnerFollow));
+audio.addEventListener('ratechange', () => { if (partnerActive()) partnerRate(); });
+audio.addEventListener('timeupdate', () => {
+  if (!partnerActive() || audio.paused || partner.paused || partner.readyState < 1) return;
+  const now = Date.now();
+  if (Math.abs(partner.currentTime - audio.currentTime) > 0.12 && now - lastNudge > 1500) { lastNudge = now; partnerAlign(); }
+});
+// Choose (or clear with null) the track that plays together with `mainItem`. Call it from a tap
+// the first time, so the iPad lets this second player make sound.
+export function setPartner(mainItem, item) {
+  if (!mainItem || !item || item.id === mainItem.id || !urls.has(item.blobId)) {
+    partnerFor = null;
+    if (!partner.paused) partner.pause();
+    emit();
+    return false;
+  }
+  const changed = partnerFor?.item.id !== item.id || partnerFor?.trackId !== mainItem.id;
+  partnerFor = { trackId: mainItem.id, item };
+  unlockPartner(); // from the tap that chose it
+  partnerFollow();
+  if (changed) emit();
+  return true;
+}
+export function getPartner() { return partnerFor ? { ...partnerFor, active: partnerActive() } : null; }
+
 // For tests: what the audio element is doing.
-export function debugState() { return { noteSrc: noteAudio.src.slice(0, 20), notePaused: noteAudio.paused, noteTimers: noteTimers.length, muted: audio.muted, paused: audio.paused, time: audio.currentTime, silent: audio.src === silenceUrl, settling }; }
+export function debugState() { return { noteSrc: noteAudio.src.slice(0, 20), notePaused: noteAudio.paused, noteTimers: noteTimers.length, muted: audio.muted, paused: audio.paused, time: audio.currentTime, silent: audio.src === silenceUrl, settling, partnerPaused: partner.paused, partnerTime: partner.currentTime, partnerRate: partner.playbackRate, partnerActive: partnerActive() }; }
